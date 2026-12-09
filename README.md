@@ -69,3 +69,11 @@ The backend health check is available at `http://localhost:3000/healthz`; it rep
 ## Run without Docker
 
 For local development without Docker, install Node.js 20+, run `npm install`, install the matching Playwright Chromium with `npx playwright install chromium`, then launch with `BROWSER_TOKEN=<your-long-random-token> npm start`. Set `ALLOWED_ORIGINS` if the UI is served from an origin other than the default GitHub Pages origin.
+
+## Features
+
+- Live tabs (new, switch, close; popups open as tabs), back, forward and reload.
+- Full screen (the remote viewport resizes to your window), keyboard and paste input, a minimizable on-screen keyboard.
+- Touch: tap to click, drag to scroll, long-press to right-click, double-tap to double-click.
+- Audio: Chromium plays into a virtual PulseAudio sink that ffmpeg streams as 32 kHz mono PCM. The sound button toggles it and stops the stream when muted.
+- Low latency: frames come from Chromium's screencast (only when the page changes), are sent as binary JPEG over a WebSocket with a small in-flight window so a slow client skips frames instead of lagging behind. `JPEG_QUALITY` (20-90, default 55) trades sharpness for bandwidth.

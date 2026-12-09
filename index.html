@@ -2,29 +2,68 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#10131c">
   <title>BRUH BROWSER — Remote Chromium</title>
   <style>
     :root{color-scheme:dark;--bg:#0b0e14;--panel:#131824;--line:#283143;--text:#eef2fa;--muted:#929caf;--lime:#c8ff54;--cyan:#5be6df;--red:#ff718b;font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -18%,#252d42 0,transparent 58%),var(--bg);color:var(--text)}button,input{font:inherit}button{cursor:pointer}.shell{width:min(1120px,calc(100% - 32px));margin:0 auto;padding:26px 0 42px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:38px}.brand{display:flex;align-items:center;gap:11px;font-size:13px;font-weight:850;letter-spacing:.16em}.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--lime);color:#171b11;font-size:20px}.tag{color:var(--muted);font-size:13px}.hero{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:26px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.055em;line-height:1.04;margin:9px 0 0}.hero p{max-width:290px;color:var(--muted);margin:0 0 4px}.panel{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#161c29,#10141e);box-shadow:0 24px 70px #0005}.connect{padding:18px;margin-bottom:16px}.connect-row{display:flex;gap:10px}.field{min-width:0;flex:1}.field label{display:block;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px}.field input{width:100%;height:44px;padding:0 13px;background:#0b0f17;border:1px solid var(--line);border-radius:9px;color:var(--text);outline:none}.field input:focus{border-color:var(--cyan)}#connectBtn{align-self:end;height:44px;padding:0 18px;border:0;border-radius:9px;background:var(--lime);color:#15190e;font-weight:850}.#connectBtn:disabled{opacity:.55;cursor:wait}.notice{margin:13px 0 0;color:var(--muted);font-size:12px}.notice strong{color:#d5dbea}.toolbar{display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid var(--line)}.address{flex:1;min-width:0;height:40px;padding:0 12px;color:var(--text);background:#0b0f17;border:1px solid var(--line);border-radius:8px;outline:none}.address:focus{border-color:var(--cyan)}.go,.disconnect{height:40px;padding:0 15px;border:1px solid var(--line);border-radius:8px;background:#1a2130;color:var(--text);font-weight:750}.go{background:#d9ff8a;color:#171c11;border:0}.disconnect{color:#ffb6c3}.status{display:flex;align-items:center;gap:8px;margin-left:4px;color:var(--muted);font-size:12px;white-space:nowrap}.dot{width:8px;height:8px;border-radius:50%;background:#697387}.dot.on{background:var(--lime);box-shadow:0 0 12px #c8ff5480}.viewer{padding:12px}.screen{position:relative;overflow:hidden;display:grid;place-items:center;aspect-ratio:16/10;max-height:70vh;background:#080b10;border:1px solid #293142;border-radius:10px;touch-action:none;outline:none}.screen:focus-visible{border-color:var(--cyan)}canvas{display:block;width:100%;height:100%;object-fit:contain;cursor:crosshair}.placeholder{position:absolute;text-align:center;padding:24px;color:var(--muted);pointer-events:none}.placeholder b{display:block;color:var(--text);font-size:16px;margin-bottom:5px}.viewer-foot{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px;padding:12px 3px 1px}.warning{margin-top:16px;padding:13px 15px;border:1px solid #554b2a;border-radius:10px;background:#262116;color:#d4cba9;font-size:12px}.warning b{color:#ffe59a}.hidden{display:none!important}@media(max-width:700px){.shell{width:calc(100% - 20px);padding-top:16px}.top{margin-bottom:25px}.hero{display:block}.hero p{margin-top:12px}.connect-row{flex-direction:column}.#connectBtn{align-self:stretch}.toolbar{flex-wrap:wrap}.address{flex-basis:65%}.status{margin-left:auto}.viewer{padding:8px}.screen{aspect-ratio:4/3}.viewer-foot{font-size:11px}}
-  </style>
+  
+.hero.hidden,.connect.hidden{display:none}
+.panel.stage{overflow:hidden}
+.tabs{display:flex;align-items:center;gap:4px;padding:8px 8px 0;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);background:#0e1219}
+.tabs::-webkit-scrollbar{display:none}
+.tab{display:flex;align-items:center;gap:6px;flex:0 0 auto;max-width:200px;min-width:90px;height:34px;padding:0 6px 0 11px;border:1px solid var(--line);border-bottom:0;border-radius:9px 9px 0 0;background:#161c29;color:var(--muted);font-size:12px;cursor:pointer}
+.tab.active{background:#1f2738;color:var(--text);border-color:#3a4660}
+.tab span.t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.tab button,.newtab{border:0;background:transparent;color:inherit;border-radius:6px;width:22px;height:22px;line-height:1;padding:0}
+.tab button:hover,.newtab:hover{background:#ffffff18}
+.newtab{width:30px;height:30px;font-size:18px;color:var(--lime);flex:0 0 auto;margin-bottom:3px}
+.toolbar{flex-wrap:wrap}.address{flex:1 1 230px}.status{max-width:210px;overflow:hidden;text-overflow:ellipsis}.toolbar .ib{width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:8px;background:#1a2130;color:var(--text);font-size:16px;flex:0 0 auto}
+.toolbar .ib:disabled{opacity:.4}.toolbar .ib.on{border-color:var(--lime);color:var(--lime)}
+.screen{aspect-ratio:auto;height:clamp(380px,72vh,800px);max-height:none;width:100%;display:block;user-select:none;-webkit-user-select:none;outline:none}
+.screen:focus{border-color:var(--cyan)}
+.screen canvas{width:100%;height:100%;object-fit:contain;display:block;image-rendering:auto}
+.screen .placeholder{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.osk{margin:10px 12px 12px;border:1px solid var(--line);border-radius:12px;background:#0e1219;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.osk.hidden{display:none}
+.osk-head{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;color:var(--muted);font-size:12px}
+.osk-head button{border:1px solid var(--line);border-radius:6px;background:#1a2130;color:var(--text);padding:2px 10px}
+.osk-body{padding:0 8px 8px}.osk.min .osk-body{display:none}
+.osk-row{display:flex;gap:4px;margin-bottom:4px}
+.osk-row button{flex:1 1 0;min-width:0;height:42px;border:1px solid var(--line);border-radius:7px;background:#1a2130;color:var(--text);font-size:14px;padding:0}
+.osk-row button.w15{flex:1.5}.osk-row button.w2{flex:2}.osk-row button.w5{flex:5}
+.osk-row button:active,.osk-row button.on{background:var(--lime);color:#15190e}
+.stage.fs{position:fixed;inset:0;z-index:50;border-radius:0;border:0;display:flex;flex-direction:column;background:var(--bg)}
+.stage.fs .viewer{flex:1;display:flex;flex-direction:column;min-height:0;padding:6px}
+.stage.fs .screen{flex:1;height:auto;min-height:0}
+.stage.fs .viewer-foot{display:none}
+.stage.fs .osk{margin:0 6px 6px}
+@media(max-width:700px){.shell{width:calc(100% - 16px);padding-top:12px}.hero,.top .tag{display:none}.top{margin-bottom:14px}.connect-row{flex-direction:column}.toolbar{flex-wrap:wrap}.toolbar .address{flex:1 1 100%;order:-1}.status{display:none}.screen{height:min(62vh,560px)}}
+</style>
 </head>
 <body>
   <main class="shell">
     <header class="top"><div class="brand"><div class="mark">⌁</div><span>BRUH BROWSER</span></div><div class="tag">Remote Chromium · private session</div></header>
-    <section class="hero"><div><div class="eyebrow">A browser in a box</div><h1>Browse from<br>where you are.</h1></div><p>Connect to your self-hosted Chromium instance and interact with its live screen.</p></section>
+    <section class="hero" id="hero"><div><div class="eyebrow">A browser in a box</div><h1>Browse from<br>where you are.</h1></div><p>Connect to your self-hosted Chromium instance and interact with its live screen.</p></section>
     <section class="panel connect" id="connectPanel" aria-label="Connect to backend">
       <div class="connect-row">
         <div class="field"><label for="backend">Backend URL</label><input id="backend" type="url" placeholder="https://your-browser.example.com" autocomplete="url" spellcheck="false"></div>
         <div class="field"><label for="token">Access token</label><input id="token" type="password" placeholder="Set BROWSER_TOKEN on your server" autocomplete="current-password"></div>
         <button id="connectBtn" type="button">Connect <span aria-hidden="true">→</span></button>
       </div>
-      <p class="notice"><strong>Self-hosted:</strong> deploy the Docker backend, set a strong token, and allow this GitHub Pages origin in <code>ALLOWED_ORIGINS</code>. Credentials are kept only in this tab.</p>
+      <p class="notice"><strong>Self-hosted:</strong> deploy the Docker backend, set a strong token, and allow this page's origin in <code>ALLOWED_ORIGINS</code>. Credentials are kept only in this tab.</p>
     </section>
-    <section class="panel" aria-label="Remote browser">
+    <section class="panel stage" id="stage" aria-label="Remote browser">
+      <div class="tabs" id="tabs" role="tablist"></div>
       <div class="toolbar">
-        <input class="address" id="url" type="url" value="https://example.com" aria-label="Website address" placeholder="https://example.com">
+        <button class="ib" id="backBtn" type="button" title="Back" disabled>←</button>
+        <button class="ib" id="fwdBtn" type="button" title="Forward" disabled>→</button>
+        <button class="ib" id="reloadBtn" type="button" title="Reload" disabled>↻</button>
+        <input class="address" id="url" type="text" value="https://example.com" aria-label="Website address" placeholder="Search or enter address" autocapitalize="off" spellcheck="false">
         <button class="go" id="goBtn" type="button" disabled>Go</button>
+        <button class="ib" id="audioBtn" type="button" title="Sound on/off" disabled>🔊</button>
+        <button class="ib" id="kbBtn" type="button" title="On-screen keyboard" disabled>⌨</button>
+        <button class="ib" id="fsBtn" type="button" title="Full screen" disabled>⛶</button>
         <button class="disconnect" id="disconnectBtn" type="button" disabled>Disconnect</button>
         <div class="status"><span class="dot" id="statusDot"></span><span id="statusText" role="status">Not connected</span></div>
       </div>
@@ -33,7 +72,11 @@
           <canvas id="canvas" width="1280" height="800"></canvas>
           <div class="placeholder" id="placeholder"><b>Ready when you are</b>Connect to your backend to start a session.</div>
         </div>
-        <div class="viewer-foot"><span>Click the screen, then use your keyboard. Scroll and click work too.</span><span id="frameInfo">1280 × 800</span></div>
+        <div class="viewer-foot"><span>Click the screen, then type. Touch: tap to click, drag to scroll, long-press to right-click.</span><span id="frameInfo">—</span></div>
+      </div>
+      <div class="osk hidden" id="osk">
+        <div class="osk-head"><span>On-screen keyboard</span><span><button id="oskMin" type="button">Minimize</button> <button id="oskClose" type="button">Close</button></span></div>
+        <div class="osk-body" id="oskBody"></div>
       </div>
     </section>
     <aside class="warning"><b>Security:</b> the backend can browse public websites. Keep its token private, expose it only over HTTPS, and run it in a network-isolated container. Requests to localhost and private IP ranges are blocked, but network egress controls are still recommended.</aside>
@@ -42,11 +85,20 @@
 (() => {
   const $ = id => document.getElementById(id);
   const backend = $('backend'), token = $('token'), connectBtn = $('connectBtn');
-  const screen = $('screen'), canvas = $('canvas'), ctx = canvas.getContext('2d');
-  let socket = null, connected = false, pointerDown = false, lastMove = 0;
-  backend.value = localStorage.getItem('bruh-backend') || '';
+  const stage = $('stage'), screen = $('screen'), canvas = $('canvas'), ctx = canvas.getContext('2d', { alpha: false, desynchronized: true });
+  let socket = null, connected = false, latest = null, frames = 0, fpsTimer = null;
+  let audioCtx = null, gain = null, nextAudioTime = 0, muted = false;
+  backend.value = location.protocol.startsWith('http') && !location.hostname.endsWith('github.io') ? location.origin : (localStorage.getItem('bruh-backend') || '');
+
   function status(text, on = false) { $('statusText').textContent = text; $('statusDot').classList.toggle('on', on); }
-  function setConnected(on) { connected = on; $('goBtn').disabled = !on; $('disconnectBtn').disabled = !on; connectBtn.disabled = on; $('placeholder').classList.toggle('hidden', on); }
+  function setConnected(on) {
+    connected = on;
+    for (const id of ['goBtn','disconnectBtn','backBtn','fwdBtn','reloadBtn','audioBtn','kbBtn','fsBtn']) $(id).disabled = !on;
+    connectBtn.disabled = on;
+    $('placeholder').classList.toggle('hidden', on);
+    $('hero').classList.toggle('hidden', on); $('connectPanel').classList.toggle('hidden', on);
+    if (!on) { $('tabs').textContent = ''; $('frameInfo').textContent = '—'; clearInterval(fpsTimer); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); stage.classList.remove('fs'); }
+  }
   function cleanBackend(value) { const u = new URL(value); if (!['https:','http:'].includes(u.protocol)) throw new Error('Backend URL must use HTTP or HTTPS.'); return u.origin; }
   function loadSocketClient(origin) {
     return new Promise((resolve, reject) => {
@@ -54,36 +106,209 @@
       const script = document.createElement('script'); script.src = origin + '/socket.io/socket.io.js'; script.onload = resolve; script.onerror = () => reject(new Error('Could not load the Socket.IO client from the backend.')); document.head.appendChild(script);
     });
   }
+
+  // ---- audio: raw 16-bit mono PCM chunks scheduled just ahead of the playhead ----
+  const AUDIO_RATE = 32000;
+  function setupAudio() {
+    if (audioCtx) { audioCtx.resume(); return; }
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    audioCtx = new AC({ latencyHint: 'interactive' }); gain = audioCtx.createGain(); gain.connect(audioCtx.destination); audioCtx.resume();
+  }
+  function playPcm(data) {
+    if (!audioCtx || muted) return;
+    const pcm = new Int16Array(data);
+    if (!pcm.length) return;
+    const buf = audioCtx.createBuffer(1, pcm.length, AUDIO_RATE), out = buf.getChannelData(0);
+    for (let i = 0; i < pcm.length; i++) out[i] = pcm[i] / 32768;
+    const src = audioCtx.createBufferSource(); src.buffer = buf; src.connect(gain);
+    const now = audioCtx.currentTime;
+    if (nextAudioTime < now + 0.02 || nextAudioTime > now + 0.3) nextAudioTime = now + 0.05;
+    src.start(nextAudioTime); nextAudioTime += buf.duration;
+  }
+  function setMuted(m) { muted = m; $('audioBtn').textContent = m ? '🔇' : '🔊'; $('audioBtn').classList.toggle('on', !m); if (socket && connected) socket.emit('audio', !m); nextAudioTime = 0; }
+
+  // ---- frames ----
+  async function onFrame(data) {
+    try {
+      const bitmap = await createImageBitmap(new Blob([data], { type: 'image/jpeg' }));
+      if (latest) latest.close();
+      latest = bitmap;
+    } catch (e) { /* skip a broken frame */ }
+    if (socket) socket.emit('frame-ack');
+  }
+  function draw() {
+    if (latest) {
+      if (canvas.width !== latest.width || canvas.height !== latest.height) { canvas.width = latest.width; canvas.height = latest.height; }
+      ctx.drawImage(latest, 0, 0); latest.close(); latest = null; frames++;
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+
+  // ---- tabs ----
+  function renderTabs(list) {
+    const bar = $('tabs'); bar.textContent = '';
+    for (const t of list) {
+      const el = document.createElement('div'); el.className = 'tab' + (t.active ? ' active' : ''); el.setAttribute('role', 'tab'); el.title = t.url;
+      const label = document.createElement('span'); label.className = 't'; label.textContent = t.title || 'New tab';
+      const close = document.createElement('button'); close.type = 'button'; close.textContent = '×'; close.title = 'Close tab';
+      close.addEventListener('click', e => { e.stopPropagation(); socket.emit('tab-close', t.id); });
+      el.append(label, close); el.addEventListener('click', () => socket.emit('tab-switch', t.id)); bar.appendChild(el);
+    }
+    const add = document.createElement('button'); add.type = 'button'; add.className = 'newtab'; add.textContent = '+'; add.title = 'New tab';
+    add.addEventListener('click', () => socket.emit('tab-new')); bar.appendChild(add);
+  }
+
   async function connect() {
     let origin;
     try { origin = cleanBackend(backend.value.trim()); if (!token.value) throw new Error('Enter the backend access token.'); }
     catch (e) { status(e.message); return; }
     connectBtn.disabled = true; status('Connecting…');
+    setupAudio(); // must start inside this click so the browser allows sound
     try {
       await loadSocketClient(origin);
       localStorage.setItem('bruh-backend', origin);
       socket = window.io(origin, { transports: ['websocket'], auth: { token: token.value }, reconnection: false, timeout: 10000 });
-      socket.on('connect', () => { setConnected(true); status('Connected', true); screen.focus(); });
+      socket.on('connect', () => { setConnected(true); status('Connected', true); screen.focus(); sendViewport(true); socket.emit('audio', !muted); frames = 0; fpsTimer = setInterval(() => { $('frameInfo').textContent = canvas.width + ' × ' + canvas.height + ' · ' + frames + ' fps'; frames = 0; }, 1000); });
       socket.on('connect_error', e => { status(e.message || 'Connection failed'); setConnected(false); connectBtn.disabled = false; });
       socket.on('disconnect', reason => { setConnected(false); status(reason === 'io server disconnect' ? 'Session ended' : 'Disconnected'); connectBtn.disabled = false; });
       socket.on('session-error', message => status(message));
-      socket.on('frame', data => {
-        const image = new Image(); image.onload = () => { if (!connected) return; canvas.width = image.naturalWidth; canvas.height = image.naturalHeight; ctx.drawImage(image, 0, 0); $('frameInfo').textContent = `${image.naturalWidth} × ${image.naturalHeight}`; }; image.src = 'data:image/jpeg;base64,' + data;
-      });
-      socket.on('navigated', url => { $('url').value = url; });
+      socket.on('frame', onFrame);
+      socket.on('audio', playPcm);
+      socket.on('audio-unavailable', () => { muted = true; $('audioBtn').textContent = '🔇'; $('audioBtn').classList.remove('on'); status('Audio is not available on this server', connected); });
+      socket.on('tabs', renderTabs);
+      socket.on('navigated', url => { if (connected) status('Connected', true); if (document.activeElement !== $('url')) $('url').value = url === 'about:blank' ? '' : url; });
       socket.on('navigation-error', message => status(message, connected));
     } catch (e) { status(e.message); connectBtn.disabled = false; }
   }
-  function navigate() { if (!socket || !connected) return; socket.emit('navigate', $('url').value.trim()); }
-  function point(e) { const r = canvas.getBoundingClientRect(); return { x: Math.round((e.clientX-r.left)*canvas.width/r.width), y: Math.round((e.clientY-r.top)*canvas.height/r.height) }; }
-  screen.addEventListener('pointerdown', e => { if (!connected) return; e.preventDefault(); screen.focus(); pointerDown = true; screen.setPointerCapture(e.pointerId); socket.emit('pointer', { ...point(e), action: 'down', button: e.button }); });
-  screen.addEventListener('pointerup', e => { if (!connected || !pointerDown) return; pointerDown = false; socket.emit('pointer', { ...point(e), action: 'up', button: e.button }); });
-  screen.addEventListener('pointermove', e => { if (!connected) return; const now=Date.now(); if (now-lastMove<20) return; lastMove=now; socket.emit('pointer', { ...point(e), action: 'move' }); });
-  screen.addEventListener('wheel', e => { if (!connected) return; e.preventDefault(); socket.emit('wheel', { deltaX: Math.max(-1000,Math.min(1000,e.deltaX)), deltaY: Math.max(-1000,Math.min(1000,e.deltaY)) }); }, { passive: false });
-  window.addEventListener('keydown', e => { if (!connected || document.activeElement !== screen) return; if (e.ctrlKey || e.metaKey || e.altKey) { e.preventDefault(); return; } e.preventDefault(); socket.emit('key', { key: e.key }); });
+  function navigate() { if (!socket || !connected) return; socket.emit('navigate', $('url').value.trim()); screen.focus(); }
+
+  // ---- viewport follows the screen element so frames map 1:1 to pixels ----
+  let vpTimer = null, lastVp = '';
+  function sendViewport(force) {
+    if (!socket || !connected) return;
+    const r = screen.getBoundingClientRect(); const w = Math.round(r.width), h = Math.round(r.height), key = w + 'x' + h;
+    if (!force && key === lastVp) return; lastVp = key; socket.emit('viewport', { width: w, height: h });
+  }
+  new ResizeObserver(() => { clearTimeout(vpTimer); vpTimer = setTimeout(() => sendViewport(false), 200); }).observe(screen);
+
+  // ---- pointer, mouse and touch ----
+  function frac(e) {
+    const r = canvas.getBoundingClientRect(), cw = canvas.width, ch = canvas.height, s = Math.min(r.width / cw, r.height / ch);
+    const w = cw * s, h = ch * s, ox = r.left + (r.width - w) / 2, oy = r.top + (r.height - h) / 2;
+    return { x: Math.max(0, Math.min(1, (e.clientX - ox) / w)), y: Math.max(0, Math.min(1, (e.clientY - oy) / h)) };
+  }
+  let moveQueued = null, lastClick = { t: 0, x: 0, y: 0, n: 0 }, touch = null, wheelAcc = null;
+  function flush() {
+    if (moveQueued && connected) { socket.emit('pointer', { ...moveQueued, action: 'move' }); moveQueued = null; }
+    if (wheelAcc && connected) { socket.emit('wheel', wheelAcc); wheelAcc = null; }
+    requestAnimationFrame(flush);
+  }
+  requestAnimationFrame(flush);
+  function clicks(e) { const now = performance.now(), d = Math.hypot(e.clientX - lastClick.x, e.clientY - lastClick.y); lastClick.n = (now - lastClick.t < 450 && d < 12) ? Math.min(3, lastClick.n + 1) : 1; lastClick.t = now; lastClick.x = e.clientX; lastClick.y = e.clientY; return lastClick.n; }
+  function addScroll(dx, dy, p) { wheelAcc = wheelAcc || { deltaX: 0, deltaY: 0 }; wheelAcc.deltaX += dx; wheelAcc.deltaY += dy; Object.assign(wheelAcc, p); }
+
+  screen.addEventListener('pointerdown', e => {
+    if (!connected) return; e.preventDefault(); screen.focus(); screen.setPointerCapture(e.pointerId);
+    const p = frac(e);
+    if (e.pointerType === 'touch') {
+      if (touch) return;
+      touch = { id: e.pointerId, sx: e.clientX, sy: e.clientY, lx: e.clientX, ly: e.clientY, moved: false, long: false, p };
+      touch.timer = setTimeout(() => { if (!touch || touch.moved) return; touch.long = true; if (navigator.vibrate) navigator.vibrate(15); socket.emit('pointer', { ...touch.p, action: 'down', button: 2 }); socket.emit('pointer', { ...touch.p, action: 'up', button: 2 }); }, 520);
+      return;
+    }
+    socket.emit('pointer', { ...p, action: 'down', button: e.button, clicks: clicks(e) });
+  });
+  screen.addEventListener('pointermove', e => {
+    if (!connected) return;
+    if (e.pointerType === 'touch') {
+      if (!touch || touch.id !== e.pointerId) return;
+      if (!touch.moved && Math.hypot(e.clientX - touch.sx, e.clientY - touch.sy) > 8) { touch.moved = true; clearTimeout(touch.timer); }
+      if (touch.moved) { addScroll(-(e.clientX - touch.lx), -(e.clientY - touch.ly), frac(e)); }
+      touch.lx = e.clientX; touch.ly = e.clientY; return;
+    }
+    moveQueued = frac(e);
+  });
+  function endPointer(e) {
+    if (!connected) return;
+    if (e.pointerType === 'touch') {
+      if (!touch || touch.id !== e.pointerId) return; clearTimeout(touch.timer);
+      if (!touch.moved && !touch.long && e.type === 'pointerup') { const n = clicks(e); socket.emit('pointer', { ...touch.p, action: 'down', button: 0, clicks: n }); socket.emit('pointer', { ...touch.p, action: 'up', button: 0, clicks: n }); }
+      touch = null; return;
+    }
+    socket.emit('pointer', { ...frac(e), action: 'up', button: e.button, clicks: lastClick.n || 1 });
+  }
+  screen.addEventListener('pointerup', endPointer); screen.addEventListener('pointercancel', endPointer);
+  screen.addEventListener('contextmenu', e => e.preventDefault());
+  screen.addEventListener('wheel', e => { if (!connected) return; e.preventDefault(); const k = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? screen.clientHeight : 1; addScroll(e.deltaX * k, e.deltaY * k, frac(e)); }, { passive: false });
+
+  // ---- keyboard ----
+  const held = new Set();
+  function sendKey(type, key) { if (connected) socket.emit('key', { type, key }); }
+  window.addEventListener('keydown', e => {
+    if (!connected || document.activeElement !== screen) return;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'v') return; // the paste event below carries the text
+    if (e.key === 'F11' || e.key === 'F12') return;
+    e.preventDefault(); held.add(e.key); sendKey('down', e.key);
+  });
+  window.addEventListener('keyup', e => { if (!connected || !held.has(e.key)) return; e.preventDefault(); held.delete(e.key); sendKey('up', e.key); });
+  screen.addEventListener('blur', () => { for (const k of held) sendKey('up', k); held.clear(); });
+  document.addEventListener('paste', e => { if (!connected || document.activeElement !== screen) return; const text = e.clipboardData && e.clipboardData.getData('text'); if (text) { e.preventDefault(); socket.emit('text', text.slice(0, 4000)); } });
+
+  // ---- on-screen keyboard ----
+
+  const ROWS = [
+    ['Esc','1','2','3','4','5','6','7','8','9','0','-','=','Bksp'],
+    ['Tab','q','w','e','r','t','y','u','i','o','p','[',']','\\'],
+    ['Caps','a','s','d','f','g','h','j','k','l',';',"'",'Enter'],
+    ['Shift','z','x','c','v','b','n','m',',','.','/','Del'],
+    ['Ctrl','Alt','Space','Left','Up','Down','Right']
+  ];
+
+  const SHIFTED = { '1':'!','2':'@','3':'#','4':'$','5':'%','6':'^','7':'&','8':'*','9':'(','0':')','-':'_','=':'+','[':'{',']':'}','\\':'|',';':':',"'":'"',',':'<','.':'>','/':'?' };
+  const NAMED = { Esc:'Escape', Bksp:'Backspace', Del:'Delete', Space:'Space', Left:'ArrowLeft', Right:'ArrowRight', Up:'ArrowUp', Down:'ArrowDown', Caps:'CapsLock' };
+  const mods = { Shift: false, Ctrl: false, Alt: false };
+  const oskBody = $('oskBody'), modButtons = {};
+  for (const row of ROWS) {
+    const r = document.createElement('div'); r.className = 'osk-row';
+    for (const label of row) {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = label === 'Space' ? '' : label;
+      if (['Bksp','Enter','Shift','Caps','Tab','Del'].includes(label)) b.className = 'w15'; if (label === 'Space') b.className = 'w5';
+      if (label in mods) modButtons[label] = b;
+      b.addEventListener('pointerdown', e => { e.preventDefault(); press(label); if (['Bksp','Left','Right','Up','Down','Del'].includes(label)) { b._t = setTimeout(() => { b._i = setInterval(() => press(label), 45); }, 380); } });
+      const stop = () => { clearTimeout(b._t); clearInterval(b._i); }; b.addEventListener('pointerup', stop); b.addEventListener('pointerleave', stop); b.addEventListener('pointercancel', stop);
+      r.appendChild(b);
+    }
+    oskBody.appendChild(r);
+  }
+  function press(label) {
+    if (!connected) return;
+    if (label in mods) { mods[label] = !mods[label]; modButtons[label].classList.toggle('on', mods[label]); return; }
+    let key = NAMED[label] || label;
+    if (key.length === 1 && mods.Shift && !mods.Ctrl) key = SHIFTED[key] || key.toUpperCase();
+    const wrap = []; if (mods.Ctrl) wrap.push('Control'); if (mods.Alt) wrap.push('Alt'); if (mods.Shift && (mods.Ctrl || key.length > 1)) wrap.push('Shift');
+    for (const m of wrap) sendKey('down', m); socket.emit('key', { type: 'press', key }); for (const m of wrap.reverse()) sendKey('up', m);
+    mods.Shift = mods.Ctrl = mods.Alt = false; for (const k in modButtons) modButtons[k].classList.remove('on');
+  }
+  $('kbBtn').addEventListener('click', () => { const o = $('osk'); o.classList.toggle('hidden'); o.classList.remove('min'); $('kbBtn').classList.toggle('on', !o.classList.contains('hidden')); setTimeout(() => sendViewport(false), 250); });
+  $('oskMin').addEventListener('click', () => { const o = $('osk'); o.classList.toggle('min'); $('oskMin').textContent = o.classList.contains('min') ? 'Expand' : 'Minimize'; });
+  $('oskClose').addEventListener('click', () => { $('osk').classList.add('hidden'); $('kbBtn').classList.remove('on'); });
+
+  // ---- full screen ----
+  function setFs(on) { stage.classList.toggle('fs', on); $('fsBtn').classList.toggle('on', on); document.body.style.overflow = on ? 'hidden' : ''; if (navigator.keyboard) { if (on && navigator.keyboard.lock) navigator.keyboard.lock().catch(() => {}); else if (navigator.keyboard.unlock) navigator.keyboard.unlock(); } setTimeout(() => sendViewport(false), 150); }
+  function toggleFs() {
+    if (document.fullscreenElement || stage.classList.contains('fs')) { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); setFs(false); return; }
+    if (stage.requestFullscreen) stage.requestFullscreen().then(() => setFs(true)).catch(() => setFs(true)); else setFs(true);
+  }
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) setFs(false); });
+
   $('connectBtn').addEventListener('click', connect); $('goBtn').addEventListener('click', navigate);
   $('url').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); navigate(); } });
-  $('disconnectBtn').addEventListener('click', () => { if (socket) socket.disconnect(); socket=null; setConnected(false); connectBtn.disabled=false; status('Disconnected'); });
+  $('url').addEventListener('focus', e => e.target.select());
+  $('backBtn').addEventListener('click', () => socket.emit('nav', 'back')); $('fwdBtn').addEventListener('click', () => socket.emit('nav', 'forward')); $('reloadBtn').addEventListener('click', () => socket.emit('nav', 'reload'));
+  $('audioBtn').addEventListener('click', () => { setupAudio(); setMuted(!muted); });
+  $('fsBtn').addEventListener('click', toggleFs);
+  $('disconnectBtn').addEventListener('click', () => { if (socket) socket.disconnect(); socket = null; setConnected(false); connectBtn.disabled = false; status('Disconnected'); });
   window.addEventListener('beforeunload', () => { if (socket) socket.disconnect(); });
 })();
 </script>
