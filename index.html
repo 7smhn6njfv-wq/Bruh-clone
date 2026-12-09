@@ -44,7 +44,7 @@
   const backend = $('backend'), token = $('token'), connectBtn = $('connectBtn');
   const screen = $('screen'), canvas = $('canvas'), ctx = canvas.getContext('2d');
   let socket = null, connected = false, pointerDown = false, lastMove = 0;
-  backend.value = localStorage.getItem('bruh-backend') || '';
+  backend.value = location.protocol.startsWith('http') && !location.hostname.endsWith('github.io') ? location.origin : (localStorage.getItem('bruh-backend') || '');
   function status(text, on = false) { $('statusText').textContent = text; $('statusDot').classList.toggle('on', on); }
   function setConnected(on) { connected = on; $('goBtn').disabled = !on; $('disconnectBtn').disabled = !on; connectBtn.disabled = on; $('placeholder').classList.toggle('hidden', on); }
   function cleanBackend(value) { const u = new URL(value); if (!['https:','http:'].includes(u.protocol)) throw new Error('Backend URL must use HTTP or HTTPS.'); return u.origin; }

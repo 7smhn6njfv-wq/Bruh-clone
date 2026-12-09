@@ -13,6 +13,7 @@ const HOST = process.env.HOST || '0.0.0.0';
 const TOKEN = process.env.BROWSER_TOKEN;
 const ALLOWED_ORIGINS = new Set((process.env.ALLOWED_ORIGINS || 'https://7smhn6njfv-wq.github.io')
   .split(',').map(value => value.trim()).filter(Boolean));
+if (process.env.RAILWAY_PUBLIC_DOMAIN) ALLOWED_ORIGINS.add(`https://${process.env.RAILWAY_PUBLIC_DOMAIN}`);
 const VIEWPORT = { width: 1280, height: 800 };
 const FRAME_INTERVAL_MS = 200;
 
@@ -28,6 +29,7 @@ if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) {
 const app = express();
 app.disable('x-powered-by');
 app.get('/healthz', (_req, res) => res.json({ ok: true }));
+app.get('/', (_req, res) => res.sendFile(require('node:path').join(__dirname, 'index.html')));
 const server = http.createServer(app);
 const io = new Server(server, {
   cors: { origin: [...ALLOWED_ORIGINS], methods: ['GET', 'POST'] },
