@@ -190,6 +190,11 @@ async function addTab(s, pg) {
     touch();
     if (s.activeId === id) s.socket.emit('navigated', pg.url());
   });
+  pg.on('crash', () => {
+    console.error(`Tab ${id} crashed (usually out of memory or /dev/shm). Last URL: ${pg.url()}`);
+    if (s.activeId === id) s.socket.emit('navigation-error', 'This tab crashed. Press reload.');
+  });
+  pg.on('pageerror', error => console.warn(`Tab ${id} page error: ${String(error.message).slice(0, 160)}`));
   pg.on('domcontentloaded', touch);
   pg.on('load', touch);
   pg.on('close', () => removeTab(s, id));
@@ -224,6 +229,7 @@ async function startScreencast(s, tab) {
 function onFrame(s, tab, frame) {
   const ack = () => tab.cdp.send('Page.screencastFrameAck', { sessionId: frame.sessionId }).catch(() => {});
   if (s.closed || s.activeId !== tab.id || !s.socket.connected) { ack(); return; }
+  if (!tab.firstFrame) { tab.firstFrame = true; console.log(`Tab ${tab.id}: first frame (${frame.data.length} base64 chars)`); }
   s.socket.emit('frame', Buffer.from(frame.data, 'base64'));
   s.inFlight++;
   // Chrome sends the next frame only after this ack; holding it when the client is behind drops stale frames instead of queueing them.
